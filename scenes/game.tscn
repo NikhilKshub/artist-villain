@@ -2,15 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://bwotc5k14odr3" path="res://scenes/player.tscn" id="1_uwrxv"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_srsb4"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_srsb4"]
+size = Vector2(432, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2m21h"]
+size = Vector2(504, 72)
 
 [node name="game" type="Node2D" unique_id=1656644156]
 
 [node name="Player" parent="." unique_id=1492222872 instance=ExtResource("1_uwrxv")]
 position = Vector2(200, 500)
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=1200981689]
-position = Vector2(0, 600)
+[node name="GroundLeft" type="StaticBody2D" parent="." unique_id=127063005]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=237999879]
-shape = SubResource("WorldBoundaryShape2D_srsb4")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundLeft" unique_id=1146398515]
+position = Vector2(216, 612)
+shape = SubResource("RectangleShape2D_srsb4")
+
+[node name="GroundRight" type="StaticBody2D" parent="." unique_id=1019951838]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundRight" unique_id=1306065474]
+position = Vector2(900, 612)
+shape = SubResource("RectangleShape2D_2m21h")
